@@ -5,10 +5,12 @@
     require_once 'src/Almacen.php';
     require_once 'src/AlmacenJson.php';
     require_once 'src/AlmacenCsv.php';
+    require_once 'src/AlmacenPdo.php';
 
     // Mejora 3: para cambiar el almacen basta con cambiar esta linea
     // $almacen = new AlmacenJson('tareas.json');
-    $almacen = new AlmacenCsv('tareas.csv');
+    // $almacen = new AlmacenCsv('tareas.csv');
+    $almacen = new AlmacenPdo('localhost:8889', 'tareas', 'root', 'root');
     $tareas = $almacen->cargar();
     $mensaje = '';
 
